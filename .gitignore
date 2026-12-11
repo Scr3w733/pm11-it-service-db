@@ -1,0 +1,17 @@
+# Compiled class files (can be rebuilt)
+/out/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local config
+*.local.properties
