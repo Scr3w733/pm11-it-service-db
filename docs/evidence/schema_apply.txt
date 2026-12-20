@@ -1,0 +1,1 @@
+psql:/mnt/host/c/Users/X/Documents/Новая папка/it-service-java/sql/schema.sql:7: ERROR:  relation "departments" already exists

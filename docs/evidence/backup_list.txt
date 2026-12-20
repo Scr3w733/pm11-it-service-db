@@ -1,0 +1,134 @@
+;
+; Archive created at 2026-12-21 01:27:42 +07
+;     dbname: it_service_db
+;     TOC Entries: 123
+;     Compression: gzip
+;     Dump Version: 1.15-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 16.16
+;     Dumped by pg_dump version: 16.16
+;
+;
+; Selected TOC Entries:
+;
+251; 1255 16524 FUNCTION public fn_ticket_report(date, date) postgres
+3236; 0 0 ACL public FUNCTION fn_ticket_report(p_from date, p_to date) postgres
+236; 1255 16505 FUNCTION public log_ticket_status() postgres
+239; 1255 16529 FUNCTION public trg_audit_admin_fn() postgres
+238; 1255 16527 FUNCTION public trg_forbid_delete_closed_fn() postgres
+237; 1255 16525 FUNCTION public trg_set_closed_fn() postgres
+232; 1259 16508 TABLE public audit_log postgres
+3237; 0 0 ACL public TABLE audit_log postgres
+231; 1259 16507 SEQUENCE public audit_log_log_id_seq postgres
+3238; 0 0 SEQUENCE OWNED BY public audit_log_log_id_seq postgres
+3239; 0 0 ACL public SEQUENCE audit_log_log_id_seq postgres
+234; 1259 16517 TABLE public backup_log postgres
+3240; 0 0 ACL public TABLE backup_log postgres
+233; 1259 16516 SEQUENCE public backup_log_backup_id_seq postgres
+3241; 0 0 SEQUENCE OWNED BY public backup_log_backup_id_seq postgres
+3242; 0 0 ACL public SEQUENCE backup_log_backup_id_seq postgres
+216; 1259 16386 TABLE public departments postgres
+3243; 0 0 ACL public TABLE departments postgres
+215; 1259 16385 SEQUENCE public departments_department_id_seq postgres
+3244; 0 0 SEQUENCE OWNED BY public departments_department_id_seq postgres
+3245; 0 0 ACL public SEQUENCE departments_department_id_seq postgres
+218; 1259 16395 TABLE public employees postgres
+3246; 0 0 ACL public TABLE employees postgres
+217; 1259 16394 SEQUENCE public employees_employee_id_seq postgres
+3247; 0 0 SEQUENCE OWNED BY public employees_employee_id_seq postgres
+3248; 0 0 ACL public SEQUENCE employees_employee_id_seq postgres
+222; 1259 16416 TABLE public equipment postgres
+3249; 0 0 ACL public TABLE equipment postgres
+220; 1259 16407 TABLE public equipment_categories postgres
+3250; 0 0 ACL public TABLE equipment_categories postgres
+219; 1259 16406 SEQUENCE public equipment_categories_category_id_seq postgres
+3251; 0 0 SEQUENCE OWNED BY public equipment_categories_category_id_seq postgres
+3252; 0 0 ACL public SEQUENCE equipment_categories_category_id_seq postgres
+221; 1259 16415 SEQUENCE public equipment_equipment_id_seq postgres
+3253; 0 0 SEQUENCE OWNED BY public equipment_equipment_id_seq postgres
+3254; 0 0 ACL public SEQUENCE equipment_equipment_id_seq postgres
+224; 1259 16432 TABLE public technicians postgres
+3255; 0 0 ACL public TABLE technicians postgres
+223; 1259 16431 SEQUENCE public technicians_technician_id_seq postgres
+3256; 0 0 SEQUENCE OWNED BY public technicians_technician_id_seq postgres
+3257; 0 0 ACL public SEQUENCE technicians_technician_id_seq postgres
+230; 1259 16485 TABLE public ticket_status_log postgres
+3258; 0 0 ACL public TABLE ticket_status_log postgres
+229; 1259 16484 SEQUENCE public ticket_status_log_log_id_seq postgres
+3259; 0 0 SEQUENCE OWNED BY public ticket_status_log_log_id_seq postgres
+3260; 0 0 ACL public SEQUENCE ticket_status_log_log_id_seq postgres
+228; 1259 16469 TABLE public ticket_works postgres
+3261; 0 0 ACL public TABLE ticket_works postgres
+227; 1259 16468 SEQUENCE public ticket_works_work_id_seq postgres
+3262; 0 0 SEQUENCE OWNED BY public ticket_works_work_id_seq postgres
+3263; 0 0 ACL public SEQUENCE ticket_works_work_id_seq postgres
+226; 1259 16439 TABLE public tickets postgres
+3264; 0 0 ACL public TABLE tickets postgres
+225; 1259 16438 SEQUENCE public tickets_ticket_id_seq postgres
+3265; 0 0 SEQUENCE OWNED BY public tickets_ticket_id_seq postgres
+3266; 0 0 ACL public SEQUENCE tickets_ticket_id_seq postgres
+235; 1259 16531 VIEW public v_tickets_report postgres
+3267; 0 0 ACL public TABLE v_tickets_report postgres
+3013; 2604 16511 DEFAULT public audit_log log_id postgres
+3016; 2604 16520 DEFAULT public backup_log backup_id postgres
+2997; 2604 16389 DEFAULT public departments department_id postgres
+2998; 2604 16398 DEFAULT public employees employee_id postgres
+3000; 2604 16419 DEFAULT public equipment equipment_id postgres
+2999; 2604 16410 DEFAULT public equipment_categories category_id postgres
+3002; 2604 16435 DEFAULT public technicians technician_id postgres
+3010; 2604 16488 DEFAULT public ticket_status_log log_id postgres
+3008; 2604 16472 DEFAULT public ticket_works work_id postgres
+3003; 2604 16442 DEFAULT public tickets ticket_id postgres
+3227; 0 16508 TABLE DATA public audit_log postgres
+3229; 0 16517 TABLE DATA public backup_log postgres
+3211; 0 16386 TABLE DATA public departments postgres
+3213; 0 16395 TABLE DATA public employees postgres
+3217; 0 16416 TABLE DATA public equipment postgres
+3215; 0 16407 TABLE DATA public equipment_categories postgres
+3219; 0 16432 TABLE DATA public technicians postgres
+3225; 0 16485 TABLE DATA public ticket_status_log postgres
+3223; 0 16469 TABLE DATA public ticket_works postgres
+3221; 0 16439 TABLE DATA public tickets postgres
+3268; 0 0 SEQUENCE SET public audit_log_log_id_seq postgres
+3269; 0 0 SEQUENCE SET public backup_log_backup_id_seq postgres
+3270; 0 0 SEQUENCE SET public departments_department_id_seq postgres
+3271; 0 0 SEQUENCE SET public employees_employee_id_seq postgres
+3272; 0 0 SEQUENCE SET public equipment_categories_category_id_seq postgres
+3273; 0 0 SEQUENCE SET public equipment_equipment_id_seq postgres
+3274; 0 0 SEQUENCE SET public technicians_technician_id_seq postgres
+3275; 0 0 SEQUENCE SET public ticket_status_log_log_id_seq postgres
+3276; 0 0 SEQUENCE SET public ticket_works_work_id_seq postgres
+3277; 0 0 SEQUENCE SET public tickets_ticket_id_seq postgres
+3052; 2606 16515 CONSTRAINT public audit_log audit_log_pkey postgres
+3054; 2606 16523 CONSTRAINT public backup_log backup_log_pkey postgres
+3023; 2606 16393 CONSTRAINT public departments departments_name_key postgres
+3025; 2606 16391 CONSTRAINT public departments departments_pkey postgres
+3027; 2606 16400 CONSTRAINT public employees employees_pkey postgres
+3029; 2606 16414 CONSTRAINT public equipment_categories equipment_categories_name_key postgres
+3031; 2606 16412 CONSTRAINT public equipment_categories equipment_categories_pkey postgres
+3033; 2606 16425 CONSTRAINT public equipment equipment_inventory_no_key postgres
+3035; 2606 16423 CONSTRAINT public equipment equipment_pkey postgres
+3038; 2606 16437 CONSTRAINT public technicians technicians_pkey postgres
+3050; 2606 16492 CONSTRAINT public ticket_status_log ticket_status_log_pkey postgres
+3048; 2606 16478 CONSTRAINT public ticket_works ticket_works_pkey postgres
+3046; 2606 16452 CONSTRAINT public tickets tickets_pkey postgres
+3036; 1259 16504 INDEX public idx_equipment_inventory postgres
+3039; 1259 16499 INDEX public idx_tickets_created_at postgres
+3040; 1259 16501 INDEX public idx_tickets_employee postgres
+3041; 1259 16502 INDEX public idx_tickets_equipment postgres
+3042; 1259 16500 INDEX public idx_tickets_received_at postgres
+3043; 1259 16498 INDEX public idx_tickets_status postgres
+3044; 1259 16503 INDEX public idx_tickets_technician postgres
+3065; 2620 16530 TRIGGER public audit_log trg_audit_admin_actions postgres
+3062; 2620 16528 TRIGGER public tickets trg_forbid_delete_closed postgres
+3063; 2620 16526 TRIGGER public tickets trg_ticket_set_closed postgres
+3064; 2620 16506 TRIGGER public tickets trg_ticket_status_audit postgres
+3055; 2606 16401 FK CONSTRAINT public employees employees_department_id_fkey postgres
+3056; 2606 16426 FK CONSTRAINT public equipment equipment_category_id_fkey postgres
+3061; 2606 16493 FK CONSTRAINT public ticket_status_log ticket_status_log_ticket_id_fkey postgres
+3060; 2606 16479 FK CONSTRAINT public ticket_works ticket_works_ticket_id_fkey postgres
+3057; 2606 16458 FK CONSTRAINT public tickets tickets_employee_id_fkey postgres
+3058; 2606 16453 FK CONSTRAINT public tickets tickets_equipment_id_fkey postgres
+3059; 2606 16463 FK CONSTRAINT public tickets tickets_technician_id_fkey postgres

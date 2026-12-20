@@ -1,0 +1,23 @@
+--- Фрагмент реального pg_hba.conf ---
+local   all             all                                     trust
+host    all             all             127.0.0.1/32            scram-sha-256
+host    all             all             ::1/128                 scram-sha-256
+local   replication     all                                     trust
+host    replication     all             127.0.0.1/32            scram-sha-256
+
+--- Подключение с sslmode=require ---
+ ssl 
+-----
+ on
+(1 row)
+
+ ssl | version 
+-----+---------
+ t   | TLSv1.3
+(1 row)
+
+ current_user | inet_server_addr | inet_server_port 
+--------------+------------------+------------------
+ postgres     | 127.0.0.1        |            55433
+(1 row)
+

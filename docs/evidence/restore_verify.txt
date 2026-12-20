@@ -1,0 +1,27 @@
+--- Восстановленная база it_service_db_restore ---
+ table_count 
+-------------
+          10
+(1 row)
+
+--- Состав таблиц ---
+      table_name      
+----------------------
+ audit_log
+ backup_log
+ departments
+ employees
+ equipment
+ equipment_categories
+ technicians
+ ticket_status_log
+ ticket_works
+ tickets
+(10 rows)
+
+--- Контрольные данные ---
+ ticket_count 
+--------------
+            8
+(1 row)
+
