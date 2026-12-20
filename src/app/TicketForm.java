@@ -3,6 +3,8 @@ package app;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class TicketForm extends JDialog {
@@ -81,8 +83,20 @@ public class TicketForm extends JDialog {
         btnAddWork.addActionListener(e -> {
             String desc = JOptionPane.showInputDialog(this, "Описание выполненной работы:");
             if (desc != null && !desc.trim().isEmpty()) {
-                String hours = JOptionPane.showInputDialog(this, "Затрачено часов:", "1.0");
-                worksModel.addRow(new Object[]{"14.12.2026 18:30", desc.trim(), hours == null ? "1.0" : hours});
+                String hoursText = JOptionPane.showInputDialog(this, "Затрачено часов:", "1.0");
+                double hours;
+                try {
+                    hours = Double.parseDouble(hoursText == null ? "1.0" : hoursText.replace(',', '.'));
+                } catch (NumberFormatException ex) {
+                    JOptionPane.showMessageDialog(this, "Некорректное значение часов.", "Ошибка", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+                boolean saved = Database.addWork(ticket.id, desc.trim(), hours);
+                String date = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"));
+                worksModel.addRow(new Object[]{date, desc.trim(), hours});
+                JOptionPane.showMessageDialog(this,
+                        saved ? "Работа записана в базу данных." : "Сервер БД недоступен: работа добавлена только в текущий сеанс.",
+                        saved ? "Сохранение" : "Демо-режим", JOptionPane.INFORMATION_MESSAGE);
             }
         });
         btnSave.addActionListener(e -> {
@@ -90,12 +104,20 @@ public class TicketForm extends JDialog {
             ticket.priority = String.valueOf(cbPriority.getSelectedItem());
             ticket.technician = String.valueOf(cbTechnician.getSelectedItem());
             ticket.problem = taProblem.getText();
-            JOptionPane.showMessageDialog(this, "Заявка №" + ticket.id + " сохранена.", "Сохранение", JOptionPane.INFORMATION_MESSAGE);
+            boolean saved = Database.updateTicket(ticket);
+            JOptionPane.showMessageDialog(this,
+                    saved ? "Заявка №" + ticket.id + " сохранена в базе данных."
+                          : "Сервер БД недоступен: изменения сохранены только в текущем сеансе.",
+                    saved ? "Сохранение" : "Демо-режим", JOptionPane.INFORMATION_MESSAGE);
         });
         btnCloseTicket.addActionListener(e -> {
             cbStatus.setSelectedItem("done");
             ticket.status = "done";
-            JOptionPane.showMessageDialog(this, "Заявка №" + ticket.id + " переведена в статус 'done'.\nДата закрытия проставлена триггером (в БД).", "Статус", JOptionPane.INFORMATION_MESSAGE);
+            boolean saved = Database.closeTicket(ticket.id);
+            JOptionPane.showMessageDialog(this,
+                    saved ? "Заявка №" + ticket.id + " переведена в статус 'done'.\nДата закрытия проставлена триггером в БД."
+                          : "Сервер БД недоступен: статус изменён только в текущем сеансе.",
+                    saved ? "Статус" : "Демо-режим", JOptionPane.INFORMATION_MESSAGE);
         });
         btnPrint.addActionListener(e -> JOptionPane.showMessageDialog(this, "Сформирована печатная форма заявки №" + ticket.id + ".", "Печать", JOptionPane.INFORMATION_MESSAGE));
         btnClose.addActionListener(e -> dispose());

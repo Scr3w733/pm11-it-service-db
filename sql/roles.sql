@@ -13,3 +13,10 @@ GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO db_operator;
 
 GRANT SELECT ON departments, employees, equipment_categories, equipment,
       technicians, tickets, ticket_works, v_tickets_report TO db_viewer;
+
+-- Серверная отчётность доступна оператору и наблюдателю
+GRANT EXECUTE ON FUNCTION fn_ticket_report(DATE, DATE) TO db_operator, db_viewer;
+
+-- Журналы аудита и резервного копирования доступны только администратору
+REVOKE ALL ON audit_log, backup_log FROM db_operator, db_viewer;
+GRANT SELECT ON audit_log, backup_log TO db_admin;

@@ -6,7 +6,7 @@ import java.util.*;
 public class Database {
     // PostgreSQL connection settings (used when DB is available)
     public static String URL = "jdbc:postgresql://localhost:5432/it_service_db";
-    public static String USER = "app_operator";
+    public static String USER = "db_operator";
     public static String PASSWORD = "Oper_123";
 
     public static Connection connect() throws Exception {
@@ -58,6 +58,47 @@ public class Database {
         list.add(new Ticket(9, "11.12.2026 09:12", "Мышь Logitech", "INV-00105", "Соколов Н. Р.", "—", "low", "cancelled", "Запрос на замену мыши"));
         list.add(new Ticket(8, "10.12.2026 13:55", "Ноутбук HP ProBook", "INV-00119", "Морозова Т. В.", "Громов П. А.", "high", "done", "Ноутбук не подключается к Wi-Fi"));
         return list;
+    }
+
+    // DML-операции производственной практики: изменения сохраняются в PostgreSQL.
+    // Методы возвращают false, если сервер БД недоступен (демо-режим).
+
+    public static boolean updateTicket(Ticket t) {
+        String sql = "UPDATE tickets SET status = ?, priority = ?, problem = ?, " +
+                "technician_id = (SELECT technician_id FROM technicians WHERE full_name = ?) " +
+                "WHERE ticket_id = ?";
+        try (Connection c = connect(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setString(1, t.status);
+            ps.setString(2, t.priority);
+            ps.setString(3, t.problem);
+            ps.setString(4, "—".equals(t.technician) ? null : t.technician);
+            ps.setInt(5, t.id);
+            return ps.executeUpdate() > 0;
+        } catch (Exception ex) {
+            return false;
+        }
+    }
+
+    public static boolean closeTicket(int ticketId) {
+        String sql = "UPDATE tickets SET status = 'done' WHERE ticket_id = ?";
+        try (Connection c = connect(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, ticketId);
+            return ps.executeUpdate() > 0;
+        } catch (Exception ex) {
+            return false;
+        }
+    }
+
+    public static boolean addWork(int ticketId, String description, double hours) {
+        String sql = "INSERT INTO ticket_works (ticket_id, description, hours_spent) VALUES (?, ?, ?)";
+        try (Connection c = connect(); PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, ticketId);
+            ps.setString(2, description);
+            ps.setDouble(3, hours);
+            return ps.executeUpdate() > 0;
+        } catch (Exception ex) {
+            return false;
+        }
     }
 
     public static List<WorkItem> demoWorks(int ticketId) {
